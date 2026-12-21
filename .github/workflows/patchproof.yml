@@ -1,0 +1,31 @@
+name: PatchProof PR Check (example)
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  patchproof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci --no-audit --no-fund
+      - run: git diff origin/${{ github.base_ref }}...HEAD > pr.diff
+      - run: npm run build:cli
+      - name: Run PatchProof check
+        env:
+          NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node dist-cli/cli.js check --diff pr.diff --out report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: patchproof-report
+          path: report.json

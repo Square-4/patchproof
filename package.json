@@ -1,0 +1,31 @@
+{
+  "name": "patchproof",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "patchproof": "./dist-cli/cli.js"
+  },
+  "scripts": {
+    "build:cli": "tsc -p tsconfig.cli.json",
+    "build:web": "vite build --config web/vite.config.ts",
+    "build": "npm run build:cli && npm run build:web",
+    "dev:web": "vite --config web/vite.config.ts",
+    "test": "vitest run",
+    "demo": "npm run build:cli && node dist-cli/cli.js check --demo --out web/public/sample-report.json",
+    "check": "node dist-cli/cli.js check"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

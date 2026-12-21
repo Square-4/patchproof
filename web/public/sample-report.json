@@ -1,0 +1,253 @@
+{
+  "generatedAt": "2026-12-21T07:02:08.620Z",
+  "repo": "Square-4/demo-pricing-site",
+  "prLabel": "PR #42 (demo fixture)",
+  "diffPath": "fixtures/demo.diff",
+  "overallStatus": "fail",
+  "shouldComment": true,
+  "filesChanged": 2,
+  "addedLines": 13,
+  "removedLines": 4,
+  "stages": [
+    {
+      "name": "Browser capture & DOM probe",
+      "mode": "local",
+      "modelOrEndpoint": "msedge.exe",
+      "detail": "Captured 4 viewports (desktop 1280px + mobile 390px before/after); found 7 geometry issue(s)."
+    },
+    {
+      "name": "VL screenshot audit (desktop)",
+      "mode": "offline-fallback",
+      "modelOrEndpoint": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "detail": "NEBIUS_API_KEY not set; DOM geometry probes ran locally instead."
+    },
+    {
+      "name": "VL screenshot audit (mobile)",
+      "mode": "offline-fallback",
+      "modelOrEndpoint": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "detail": "NEBIUS_API_KEY not set; DOM geometry probes ran locally instead."
+    },
+    {
+      "name": "Claim extraction",
+      "mode": "offline-fallback",
+      "modelOrEndpoint": "nvidia/Nemotron-3_5-Lightning",
+      "detail": "NEBIUS_API_KEY not set; extracted 4 claim(s) locally."
+    },
+    {
+      "name": "Claim & link verification",
+      "mode": "local",
+      "modelOrEndpoint": "HTTP GET + Tavily (optional)",
+      "detail": "Ran 2 live HTTP link check(s); TAVILY_API_KEY not set for text-claim searches."
+    },
+    {
+      "name": "PR comment (Composio)",
+      "mode": "dry-run",
+      "modelOrEndpoint": "backend.composio.dev",
+      "detail": "Generated comment preview locally (set COMPOSIO_API_KEY, GITHUB_REPO, PR_NUMBER to post)."
+    }
+  ],
+  "visualFindings": [
+    {
+      "id": "v1",
+      "viewport": "desktop",
+      "status": "fail",
+      "rule": "clipped-element",
+      "summary": "desktop clips <div> \"Open Full Bounty Directory\" by 72px",
+      "detail": "Newly clipped in after snapshot.",
+      "source": "local-probe"
+    },
+    {
+      "id": "v2",
+      "viewport": "mobile",
+      "status": "fail",
+      "rule": "horizontal-overflow",
+      "summary": "mobile overflows horizontally by 88px",
+      "detail": "scrollWidth 580px exceeds innerWidth 492px (before: 0px).",
+      "source": "local-probe"
+    },
+    {
+      "id": "v3",
+      "viewport": "mobile",
+      "status": "fail",
+      "rule": "clipped-element",
+      "summary": "mobile clips <th> \"URL\" by 88px",
+      "detail": "Newly clipped in after snapshot.",
+      "source": "local-probe"
+    },
+    {
+      "id": "v4",
+      "viewport": "mobile",
+      "status": "fail",
+      "rule": "clipped-element",
+      "summary": "mobile clips <td> \"signoz.io/technical-writer-program\" by 88px",
+      "detail": "Newly clipped in after snapshot.",
+      "source": "local-probe"
+    },
+    {
+      "id": "v5",
+      "viewport": "mobile",
+      "status": "fail",
+      "rule": "clipped-element",
+      "summary": "mobile clips <td> \"airbyte.com\" by 88px",
+      "detail": "Newly clipped in after snapshot.",
+      "source": "local-probe"
+    },
+    {
+      "id": "v6",
+      "viewport": "mobile",
+      "status": "fail",
+      "rule": "clipped-element",
+      "summary": "mobile clips <td> \"algora.io/bounties\" by 88px",
+      "detail": "Newly clipped in after snapshot.",
+      "source": "local-probe"
+    },
+    {
+      "id": "v7",
+      "viewport": "mobile",
+      "status": "fail",
+      "rule": "clipped-element",
+      "summary": "mobile clips <div> \"Open Full Bounty Directory\" by 72px",
+      "detail": "Newly clipped in after snapshot.",
+      "source": "local-probe"
+    }
+  ],
+  "claimFindings": [
+    {
+      "claimId": "c1",
+      "file": "fixtures/after/index.html",
+      "line": 31,
+      "kind": "pricing",
+      "claim": "Airbyte Community $300-$500/article Open airbyte.com",
+      "status": "warn",
+      "reason": "Unverified without TAVILY_API_KEY. Set key to check this claim against live docs.",
+      "source": "offline-heuristic"
+    },
+    {
+      "claimId": "c2",
+      "file": "fixtures/after/index.html",
+      "line": 36,
+      "kind": "url",
+      "claim": "https://algora.io/bounties",
+      "status": "fail",
+      "httpStatus": 404,
+      "finalUrl": "https://algora.io/bounties",
+      "reason": "URL returned HTTP 404.",
+      "evidenceUrl": "https://algora.io/bounties",
+      "source": "local-probe"
+    },
+    {
+      "claimId": "c3",
+      "file": "README.md",
+      "line": 6,
+      "kind": "pricing",
+      "claim": "- Airbyte Write for the Community pays $300-$500/article and is accepting submissions",
+      "status": "warn",
+      "reason": "Unverified without TAVILY_API_KEY. Set key to check this claim against live docs.",
+      "source": "offline-heuristic"
+    },
+    {
+      "claimId": "c4",
+      "file": "README.md",
+      "line": 7,
+      "kind": "url",
+      "claim": "https://github.com/Square-4/beaconsafe",
+      "status": "pass",
+      "httpStatus": 200,
+      "finalUrl": "https://github.com/Square-4/beaconsafe",
+      "reason": "Reachable (HTTP 200).",
+      "evidenceUrl": "https://github.com/Square-4/beaconsafe",
+      "source": "local-probe"
+    }
+  ],
+  "beforeProbes": [
+    {
+      "viewport": "desktop",
+      "width": 1256,
+      "height": 668,
+      "scrollWidth": 1256,
+      "innerWidth": 1256,
+      "horizontalOverflowPx": 0,
+      "clippedElements": [],
+      "brokenImages": [],
+      "tinyTapTargets": 1,
+      "screenshotPath": "./shots/desktop-before.png"
+    },
+    {
+      "viewport": "mobile",
+      "width": 492,
+      "height": 688,
+      "scrollWidth": 492,
+      "innerWidth": 492,
+      "horizontalOverflowPx": 0,
+      "clippedElements": [],
+      "brokenImages": [],
+      "tinyTapTargets": 1,
+      "screenshotPath": "./shots/mobile-before.png"
+    }
+  ],
+  "afterProbes": [
+    {
+      "viewport": "desktop",
+      "width": 1256,
+      "height": 668,
+      "scrollWidth": 1256,
+      "innerWidth": 1256,
+      "horizontalOverflowPx": 0,
+      "clippedElements": [
+        {
+          "tag": "div",
+          "text": "Open Full Bounty Directory",
+          "clipPx": 72
+        }
+      ],
+      "brokenImages": [],
+      "tinyTapTargets": 1,
+      "screenshotPath": "./shots/desktop-after.png"
+    },
+    {
+      "viewport": "mobile",
+      "width": 492,
+      "height": 688,
+      "scrollWidth": 580,
+      "innerWidth": 492,
+      "horizontalOverflowPx": 88,
+      "clippedElements": [
+        {
+          "tag": "th",
+          "text": "URL",
+          "clipPx": 88
+        },
+        {
+          "tag": "td",
+          "text": "signoz.io/technical-writer-program",
+          "clipPx": 88
+        },
+        {
+          "tag": "td",
+          "text": "airbyte.com",
+          "clipPx": 88
+        },
+        {
+          "tag": "td",
+          "text": "algora.io/bounties",
+          "clipPx": 88
+        },
+        {
+          "tag": "div",
+          "text": "Open Full Bounty Directory",
+          "clipPx": 72
+        }
+      ],
+      "brokenImages": [],
+      "tinyTapTargets": 1,
+      "screenshotPath": "./shots/mobile-after.png"
+    }
+  ],
+  "screenshots": {
+    "desktopBefore": "./shots/desktop-before.png",
+    "desktopAfter": "./shots/desktop-after.png",
+    "mobileBefore": "./shots/mobile-before.png",
+    "mobileAfter": "./shots/mobile-after.png"
+  },
+  "markdownComment": "### PatchProof check (PR #42 (demo fixture)): 8 fail, 2 warn\n\n**Visual / layout findings**\n| Status | Viewport | Rule | Issue | Source |\n| --- | --- | --- | --- | --- |\n| FAIL | desktop | `clipped-element` | desktop clips <div> \"Open Full Bounty Directory\" by 72px | local-probe |\n| FAIL | mobile | `horizontal-overflow` | mobile overflows horizontally by 88px | local-probe |\n| FAIL | mobile | `clipped-element` | mobile clips <th> \"URL\" by 88px | local-probe |\n| FAIL | mobile | `clipped-element` | mobile clips <td> \"signoz.io/technical-writer-program\" by 88px | local-probe |\n| FAIL | mobile | `clipped-element` | mobile clips <td> \"airbyte.com\" by 88px | local-probe |\n| FAIL | mobile | `clipped-element` | mobile clips <td> \"algora.io/bounties\" by 88px | local-probe |\n| FAIL | mobile | `clipped-element` | mobile clips <div> \"Open Full Bounty Directory\" by 72px | local-probe |\n\n**Claim & link findings**\n| Status | File | Claim | Finding | Source |\n| --- | --- | --- | --- | --- |\n| WARN | `fixtures/after/index.html:31` | Airbyte Community $300-$500/article Open airbyte.com | Unverified without TAVILY_API_KEY. Set key to check this claim against live docs. | offline-heuristic |\n| FAIL | `fixtures/after/index.html:36` | https://algora.io/bounties | URL returned HTTP 404. ([source](https://algora.io/bounties)) | local-probe |\n| WARN | `README.md:6` | - Airbyte Write for the Community pays $300-$500/article and is acceptin | Unverified without TAVILY_API_KEY. Set key to check this claim against live docs. | offline-heuristic |\n"
+}

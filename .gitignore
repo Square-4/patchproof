@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-cli/
+coverage/
+.env
+.env.local
+*.local.json
+.DS_Store
+*.log
