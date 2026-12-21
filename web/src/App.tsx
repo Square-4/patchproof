@@ -48,6 +48,7 @@ export default function App() {
   const [err, setErr] = useState<string | null>(null);
   const [diffText, setDiffText] = useState('');
   const [quickClaims, setQuickClaims] = useState<QuickClaim[]>([]);
+  const [showOverlay, setShowOverlay] = useState(true);
 
   function setTab(next: Tab) {
     setTabState(next);
@@ -223,9 +224,20 @@ export default function App() {
 
         {report && tab === 'shots' && (
           <>
+            {(report.screenshots.desktopAfterAnnotated || report.screenshots.mobileAfterAnnotated) && (
+              <div className="btn-row" style={{ marginTop: 6, marginBottom: 4 }}>
+                <button
+                  type="button"
+                  className="btn"
+                  onClick={() => setShowOverlay((v) => !v)}
+                >
+                  {showOverlay ? 'Showing red-box overlay (switch to clean after)' : 'Showing clean after (switch to red-box overlay)'}
+                </button>
+              </div>
+            )}
             <h2 className="section-title">
               Desktop ({report.afterProbes.find((p) => p.viewport === 'desktop')?.width ?? 1280} x {report.afterProbes.find((p) => p.viewport === 'desktop')?.height ?? 760})
-              <small>captured by headless browser during check</small>
+              <small>captured via headless browser {report.afterProbes.find((p) => p.viewport === 'desktop')?.captureMethod === 'cdp' ? 'CDP exact viewport' : ''}</small>
             </h2>
             <div className="shot-grid">
               <figure className="shot-box">
@@ -239,18 +251,27 @@ export default function App() {
               </figure>
               <figure className="shot-box">
                 <figcaption>
-                  <span>after</span>
+                  <span>{showOverlay && report.screenshots.desktopAfterAnnotated ? 'after (flagged)' : 'after'}</span>
                   <span>
                     overflow {report.afterProbes.find((p) => p.viewport === 'desktop')?.horizontalOverflowPx ?? 0}px
                   </span>
                 </figcaption>
-                {report.screenshots.desktopAfter && <img src={report.screenshots.desktopAfter} alt="Desktop after" />}
+                {(showOverlay && report.screenshots.desktopAfterAnnotated
+                  ? report.screenshots.desktopAfterAnnotated
+                  : report.screenshots.desktopAfter) && (
+                  <img
+                    src={showOverlay && report.screenshots.desktopAfterAnnotated
+                      ? report.screenshots.desktopAfterAnnotated
+                      : report.screenshots.desktopAfter}
+                    alt="Desktop after"
+                  />
+                )}
               </figure>
             </div>
 
             <h2 className="section-title">
-              Mobile ({report.afterProbes.find((p) => p.viewport === 'mobile')?.width ?? 390} x {report.afterProbes.find((p) => p.viewport === 'mobile')?.height ?? 780})
-              <small>checks horizontal scroll, clipped elements, and tap targets</small>
+              Mobile ({report.afterProbes.find((p) => p.viewport === 'mobile')?.width ?? 390} x {report.afterProbes.find((p) => p.viewport === 'mobile')?.height ?? 844})
+              <small>exact mobile viewport via CDP emulation</small>
             </h2>
             <div className="shot-grid mobile-grid">
               <figure className="shot-box">
@@ -264,12 +285,21 @@ export default function App() {
               </figure>
               <figure className="shot-box">
                 <figcaption>
-                  <span>after</span>
+                  <span>{showOverlay && report.screenshots.mobileAfterAnnotated ? 'after (flagged)' : 'after'}</span>
                   <span>
                     overflow {report.afterProbes.find((p) => p.viewport === 'mobile')?.horizontalOverflowPx ?? 0}px
                   </span>
                 </figcaption>
-                {report.screenshots.mobileAfter && <img src={report.screenshots.mobileAfter} alt="Mobile after" />}
+                {(showOverlay && report.screenshots.mobileAfterAnnotated
+                  ? report.screenshots.mobileAfterAnnotated
+                  : report.screenshots.mobileAfter) && (
+                  <img
+                    src={showOverlay && report.screenshots.mobileAfterAnnotated
+                      ? report.screenshots.mobileAfterAnnotated
+                      : report.screenshots.mobileAfter}
+                    alt="Mobile after"
+                  />
+                )}
               </figure>
             </div>
           </>

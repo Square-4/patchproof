@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { extractClaimsHeuristic } from './claimExtractor.js';
 import { parseUnifiedDiff } from './diffParser.js';
 import { buildPrCommentMarkdown } from './prPublisher.js';
+import { parseGitHubPrUrl } from './prFetcher.js';
 import { compareViewportProbes } from './visualAudit.js';
 
 describe('parseUnifiedDiff', () => {
@@ -120,5 +121,19 @@ describe('buildPrCommentMarkdown', () => {
     expect(out.shouldComment).toBe(true);
     expect(out.markdown).toContain('horizontal-overflow');
     expect(out.markdown).toContain('HTTP 404');
+  });
+});
+
+describe('parseGitHubPrUrl', () => {
+  it('parses valid PR URLs and rejects unrelated URLs', () => {
+    const ok = parseGitHubPrUrl('https://github.com/Square-4/beaconsafe/pull/12/files');
+    expect(ok).toEqual({
+      owner: 'Square-4',
+      repo: 'beaconsafe',
+      prNumber: 12,
+      htmlUrl: 'https://github.com/Square-4/beaconsafe/pull/12',
+    });
+    expect(parseGitHubPrUrl('https://github.com/Square-4/beaconsafe/issues/12')).toBeNull();
+    expect(parseGitHubPrUrl('not-a-url')).toBeNull();
   });
 });

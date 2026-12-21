@@ -34,6 +34,13 @@ export interface ClaimVerification {
   source: CheckSource;
 }
 
+export interface ClippedElementInfo {
+  tag: string;
+  text: string;
+  clipPx: number;
+  rect?: { x: number; y: number; w: number; h: number };
+}
+
 export interface ViewportProbe {
   viewport: 'desktop' | 'mobile';
   width: number;
@@ -41,10 +48,12 @@ export interface ViewportProbe {
   scrollWidth: number;
   innerWidth: number;
   horizontalOverflowPx: number;
-  clippedElements: Array<{ tag: string; text: string; clipPx: number }>;
+  clippedElements: ClippedElementInfo[];
   brokenImages: string[];
   tinyTapTargets: number;
   screenshotPath?: string;
+  annotatedScreenshotPath?: string;
+  captureMethod?: 'cdp' | 'cli-fallback';
 }
 
 export interface VisualFinding {
@@ -68,6 +77,7 @@ export interface PatchReport {
   generatedAt: string;
   repo: string;
   prLabel: string;
+  sourcePrUrl?: string;
   diffPath: string;
   overallStatus: Severity;
   shouldComment: boolean;
@@ -82,8 +92,10 @@ export interface PatchReport {
   screenshots: {
     desktopBefore?: string;
     desktopAfter?: string;
+    desktopAfterAnnotated?: string;
     mobileBefore?: string;
     mobileAfter?: string;
+    mobileAfterAnnotated?: string;
   };
   markdownComment: string;
 }
