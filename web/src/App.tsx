@@ -130,7 +130,13 @@ export default function App() {
               <span className="muted">
                 {report.filesChanged} files (+{report.addedLines} / -{report.removedLines})
               </span>
-              <span className="muted mono">{report.diffPath}</span>
+              <span className="muted mono">
+                {report.sourcePrUrl ? (
+                  <a href={report.sourcePrUrl} target="_blank" rel="noreferrer">{report.diffPath}</a>
+                ) : (
+                  report.diffPath
+                )}
+              </span>
             </div>
             <label className="btn">
               Load report.json
